@@ -6,6 +6,14 @@
 <meta name="theme-color" content="#0b100e">
 <meta name="description" content="競走馬の生産・育成・牧場経営・カード収集シミュレーション">
 <title>DERBY LEGENDS</title>
+<!-- ホーム画面に追加したときのアイコンと表示 (無くてもゲームは動作する) -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="DERBY">
 <style>
 /* ===== DERBY LEGENDS : ダーク+ゴールドのドット調UI ===== */
 :root{--bg:#0b100e;--pn:#141c18;--pn2:#1d2823;--ln:#33443b;--ink:#eee7d6;--mut:#a3b0a3;--gold:#dcb65c;--gd:#8a6a28;--red:#ec7b6c;--grn:#86cc82;--blu:#7db6e8;--f:"Hiragino Kaku Gothic ProN","BIZ UDPGothic","Yu Gothic UI","Noto Sans CJK JP","Noto Sans JP",sans-serif}
@@ -1185,7 +1193,7 @@ SCR.menu = () => { const M = [['牧場', [['farm', '牧場'], ['finance', '牧�
 const SETS = [['aTrain', '新しく入厩した馬の調教をおまかせにする'], ['aEntry', '自動出走: 適したレースへ自動で登録'], ['aBreed', '自動配合: シーズン中に自動で種付け'], ['aSell', '自動整理: 引退・売買・繁殖入り・施設強化を自動化'], ['aRenew', '人材の契約を自動更新'], ['watch', '自分の馬のレースを観戦する'], ['watchG1', '他馬のGⅠも観戦する']];
 const setList = () => SETS.map(([k, t]) => `<button class="li" data-a="tog|${k}"><div class="t">${t}</div><b class="${G.set[k] ? 'gold' : 'mut'}" style="flex:none">${G.set[k] ? 'ON' : 'OFF'}</b></button>`).join('');
 SCR.set = () => hd('設定') + setList() + `<p class="mut" style="margin:6px 0 12px">★を付けた馬は自動整理の対象外になります。</p><div class="pn"><h2>勝負服の変更</h2><div class="row">${silkc(0, 68)}<button class="b f1" data-a="silk">別の柄にする</button></div></div><button class="b red w" data-a="title">タイトルへ戻る</button>`;
-SCR.help = () => hd('遊び方') + '<button class="b gold w" style="margin-bottom:10px" data-a="tutgo">チュートリアルを始める</button>' + [['1週間の流れ', '「次の週へ」で1週間進みます。月曜に経費の支払い、火水に調教と配合、木金に出走準備、土日にレースが行われます。'], ['馬を出走させる', 'レース画面でレースを選び、所有馬・脚質・方針・騎手を決めて登録します。レース中の操作はありません。中1週以上あけ、疲労が30以下のときが狙い目です。'], ['馬を育てる', '調教は素質の上限までしか伸びません。疲労が高いまま強く追うと故障しやすくなります。'], ['血統をつくる', '2月から6月に配合すると翌年に子馬が生まれ、1歳の秋に入厩し、2歳6月からレースに出られます。'], ['お金', '賞金・売却・種付け料が主な収入です。資金がマイナスのまま12週続くと経営破綻します。'], ['カード', '4つのデッキに各10枚まで編成でき、対象の馬との相性で効果が変わります。競走馬カードからは実際の馬を迎えられます。'], ['ガチャの種類', '通常は常設、季節ガチャは3ヶ月ごとに限定カードが入れ替わり、殿堂ガチャは毎年1月に、この世界の歴代名馬が登場します。余ったコインは交換所で好きなカードなどに換えられます。'], ['長く遊ぶ', '「まとめて進める」で自動管理に任せ、数年から数十年を一気に進められます。']].map(h => `<div class="pn"><h2>${h[0]}</h2><p>${h[1]}</p></div>`).join('');
+SCR.help = () => hd('遊び方') + '<button class="b gold w" style="margin-bottom:10px" data-a="tutgo">チュートリアルを始める</button>' + [['1週間の流れ', '「次の週へ」で1週間進みます。月曜に経費の支払い、火水に調教と配合、木金に出走準備、土日にレースが行われます。'], ['馬を出走させる', 'レース画面でレースを選び、所有馬・脚質・方針・騎手を決めて登録します。レース中の操作はありません。中1週以上あけ、疲労が30以下のときが狙い目です。'], ['馬を育てる', '調教は素質の上限までしか伸びません。疲労が高いまま強く追うと故障しやすくなります。'], ['血統をつくる', '2月から6月に配合すると翌年に子馬が生まれ、1歳の秋に入厩し、2歳6月からレースに出られます。'], ['お金', '賞金・売却・種付け料が主な収入です。資金がマイナスのまま12週続くと経営破綻します。'], ['カード', '4つのデッキに各10枚まで編成でき、対象の馬との相性で効果が変わります。競走馬カードからは実際の馬を迎えられます。'], ['ガチャの種類', '通常は常設、季節ガチャは3ヶ月ごとに限定カードが入れ替わり、殿堂ガチャは毎年1月に、この世界の歴代名馬が登場します。余ったコインは交換所で好きなカードなどに換えられます。'], ['ホーム画面に追加', 'iPhoneはSafariの共有ボタンから、AndroidはChromeのメニューから「ホーム画面に追加」を選ぶと、アプリのように全画面で遊べます。iPhoneではセーブデータがSafariと別になるため、先に「セーブ・ロード」の「コピーする」で書き出し、追加したアプリ側で「貼り付けて読込」をしてください。'], ['長く遊ぶ', '「まとめて進める」で自動管理に任せ、数年から数十年を一気に進められます。']].map(h => `<div class="pn"><h2>${h[0]}</h2><p>${h[1]}</p></div>`).join('');
 SCR.over = () => `<div class="hd"><h1>経営破綻</h1></div><div class="pn g"><p>${me().n}の資金が尽き、牧場は存続できなくなりました。</p><p style="margin-top:8px">支援を受けて再建するか、セーブデータからやり直せます。再建すると、繁殖牝馬2頭と若駒1頭、資金5,000万円から、この世界の続きを始めます。</p></div><button class="b gold w" data-a="rebuild">支援を受けて再建する</button><button class="b w" style="margin-top:8px" data-a="go|save">セーブデータを読み込む</button><button class="b w" style="margin-top:8px" data-a="title">タイトルへ戻る</button>`;
 
 /* =====================================================================
